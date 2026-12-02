@@ -11,6 +11,12 @@ Options -Indexes
     RewriteCond %{HTTP_HOST} ^www\.wearemoroccodmc\.com$ [NC]
     RewriteRule ^(.*)$ https://wearemoroccodmc.com/$1 [R=301,L]
 
+    # trailing slashes are dropped here, on the visitor's URL (public/.htaccess would see /public/... and leak it)
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} ^(.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
     # everything else is answered from public/
     RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L]
