@@ -40,7 +40,8 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            // PUBLIC_DISK_IN_PUBLIC=true (hosting without symlinks, e.g. Hostinger single plan): files live in public/storage itself
+            'root' => env('PUBLIC_DISK_IN_PUBLIC', false) ? public_path('storage') : storage_path('app/public'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
             'throw' => false,

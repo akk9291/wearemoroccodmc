@@ -1,0 +1,22 @@
+# Only used when the whole app sits in the web root (Hostinger single web hosting: no SSH, no symlinks).
+# Every request is served from public/; nothing else in this folder (.env, vendor, storage, ...) is reachable.
+# On normal hosting the web root is public/ itself and this file is never read.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # one address: www -> https://wearemoroccodmc.com, same path
+    RewriteCond %{HTTP_HOST} ^www\.wearemoroccodmc\.com$ [NC]
+    RewriteRule ^(.*)$ https://wearemoroccodmc.com/$1 [R=301,L]
+
+    # everything else is answered from public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# belt and braces, if rewriting is ever off: no dotfiles or app files from this folder
+<FilesMatch "^(\.|artisan$|composer\.(json|lock)$|package\.json$|phpunit\.xml$|vite\.config\.js$|README\.md$)">
+    Require all denied
+</FilesMatch>
